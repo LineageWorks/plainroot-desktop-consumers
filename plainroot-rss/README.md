@@ -1,0 +1,45 @@
+# Plainroot RSS
+
+Plainroot RSS is a Wayland feed reader built on the Plainroot toolkit. It reads
+RSS and Atom, stores entries locally, and uses the active desktop theme.
+
+Open **Feeds** to subscribe by URL, rename or remove a subscription, or turn on
+**Notify about new entries** for a selected feed. Feeds start with notifications
+off. The first successful refresh establishes a baseline. Later refreshes send
+one notification per approved feed that contains new entries. The notification
+links to the first new article in the feed and shows a thumbnail from its first
+image enclosure when available.
+The HTTP client follows redirects on the same origin. Use the final feed URL
+when a redirect changes the host or scheme.
+
+Open **Entries** to search titles and previews or filter by source and unread
+status. Entries with a publication date appear newest first by default. Use
+the sort menu to see the oldest first. **Mark all as read** applies to all
+entries matching the current source and search, including entries beyond the
+first page. You can also select **Show feed entries** from **Feeds** to filter
+by that subscription. Opening an entry marks it as read and loads up to four
+attached PNG, JPEG, GIF, or WebP images from RSS 2.0 or Atom enclosures. Use the
+carousel to browse multiple images with its buttons, arrow keys, or a
+horizontal touchpad gesture. Animated images show their first frame.
+**Open original** opens the article in the browser.
+
+The application refreshes on startup and every 15 minutes. The application
+menu also offers **Refresh feeds** and **Minimize to tray**. The tray action
+is available when a StatusNotifier host has accepted the icon. Select the tray
+icon to restore the window. Closing the window normally exits the reader.
+
+Subscriptions, cached entries, read state, and notification preferences live
+in `$XDG_DATA_HOME/plainroot/rss/reader.sqlite3`.
+
+## Build and run
+
+From the `plainroot-desktop-consumers` workspace root:
+
+```sh
+just run-rss
+meson test -C build/plainroot-rss --print-errorlogs
+just stage
+```
+
+A Wayland session is required. Tray support and desktop notifications use
+the session's StatusNotifier host and notification service.

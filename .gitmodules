@@ -1,0 +1,14 @@
+[submodule "plainroot-calculator"]
+	path = plainroot-calculator
+	url = git@github.com:LineageWorks/plainroot-calculator.git
+	branch = main
+
+[submodule "plainroot-editor"]
+	path = plainroot-editor
+	url = git@github.com:LineageWorks/plainroot-editor.git
+	branch = main
+
+[submodule "plainroot-terminal"]
+	path = plainroot-terminal
+	url = git@github.com:LineageWorks/plainroot-terminal.git
+	branch = main
