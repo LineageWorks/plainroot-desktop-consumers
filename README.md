@@ -47,4 +47,7 @@ override those defaults.
 
 Plainroot Editor's profiling tools and large-document workflows are owned by
 this consumer workspace. They use the Desktop root's isolated Hyprland
-session runner when a compositor session is needed.
+session runner when a compositor session is needed. Recipes that launch Editor
+also accept the locale selector, for example
+`just --set locale he measure-large-document-first-view "/path/to/document"`.
+Profiles inherit the session locale by default.
