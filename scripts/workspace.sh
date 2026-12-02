@@ -98,8 +98,10 @@ configure_and_build() {
   done
   if [[ "$project" == plainroot-terminal ]]; then
     local backend_prefix=${PLAINROOT_TERMINAL_BACKEND_PREFIX:-$BUILD_ROOT/terminal-deps}
-    [[ ! -f "$backend_prefix/lib/pkgconfig/libghostty-vt-static.pc" ]] || \
+    if [[ -f "$backend_prefix/lib/pkgconfig/libghostty-vt.pc" ||
+          -f "$backend_prefix/lib/pkgconfig/libghostty-vt-static.pc" ]]; then
       meson_args+=("--pkg-config-path=$LOCAL_PKGCONFIG_PATH:$backend_prefix/lib/pkgconfig")
+    fi
   fi
   if has_build_tests_option "$project_dir"; then meson_args+=("-Dbuild_tests=$BUILD_TESTS"); fi
   printf '\n==> Configure and build %s\n' "$project"
