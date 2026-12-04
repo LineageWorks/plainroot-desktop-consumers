@@ -71,7 +71,7 @@ use_workspace_libraries() {
 workspace_dependency_project() {
   case "$1" in
     plainroot-source) printf '%s\n' plainroot-core ;;
-    plainroot-toolkit-lua|plainroot-toolkit-graph-view) printf '%s\n' plainroot-toolkit ;;
+    plainroot-toolkit-lua|plainroot-toolkit-graph-view|plainroot-toolkit-file-preview) printf '%s\n' plainroot-toolkit ;;
     plainroot-storage-client|plainroot-storage-network-client) printf '%s\n' plainroot-storage ;;
     plainroot-notifications-ui) printf '%s\n' plainroot-notifications ;;
     *) printf '%s\n' "$1" ;;
