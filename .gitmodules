@@ -12,3 +12,7 @@
 	path = plainroot-terminal
 	url = git@github.com:LineageWorks/plainroot-terminal.git
 	branch = main
+[submodule "plainroot-filemanager"]
+	path = plainroot-filemanager
+	url = git@github.com:LineageWorks/plainroot-filemanager.git
+	branch = main

@@ -19,7 +19,7 @@ DESKTOP_BUILD_ROOT="${PLAINROOT_DESKTOP_BUILD_ROOT:-$DESKTOP_ROOT/build}"
 API_BUILD_ROOT="$(realpath -m -- "$API_BUILD_ROOT")"
 DESKTOP_BUILD_ROOT="$(realpath -m -- "$DESKTOP_BUILD_ROOT")"
 
-PROJECTS=(plainroot-calculator plainroot-editor plainroot-rss plainroot-terminal)
+PROJECTS=(plainroot-calculator plainroot-editor plainroot-filemanager plainroot-rss plainroot-terminal)
 API_PROJECTS=(
   plainroot-core plainroot-net plainroot-storage plainroot-config plainroot-i18n
   plainroot-audio plainroot-image plainroot-render plainroot-graph plainroot-graph-lua

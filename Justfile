@@ -26,6 +26,10 @@ build-editor:
     ./scripts/workspace.sh build-project plainroot-editor
 
 [group("build")]
+build-filemanager:
+    ./scripts/workspace.sh build-project plainroot-filemanager
+
+[group("build")]
 build-rss:
     ./scripts/workspace.sh build-project plainroot-rss
 
@@ -62,6 +66,12 @@ run-calculator *args:
 run-editor *args:
     ./scripts/workspace.sh build-if-needed
     ./scripts/run-workspace.sh --locale {{quote(app_locale)}} "plainroot-editor/po" plainroot-editor/plainroot-editor "$@"
+
+[group("apps")]
+[positional-arguments]
+run-filemanager *args:
+    ./scripts/workspace.sh build-if-needed
+    ./scripts/run-workspace.sh --locale {{quote(app_locale)}} "plainroot-filemanager/po" plainroot-filemanager/plainroot-filemanager "$@"
 
 [group("apps")]
 [positional-arguments]

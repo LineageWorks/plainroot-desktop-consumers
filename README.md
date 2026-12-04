@@ -1,7 +1,7 @@
 # Plainroot Desktop Consumers
 
 This workspace contains standalone applications built on Plainroot's shared
-APIs. It owns Calculator, Editor, RSS, and Terminal, along with their build,
+APIs. It owns Calculator, Editor, File Manager, RSS, and Terminal, along with their build,
 test, profiling, and run recipes. Desktop services and shared libraries remain
 in their own roots.
 
@@ -19,7 +19,7 @@ RSS. Set `PLAINROOT_API_ROOT` or `PLAINROOT_DESKTOP_ROOT` to use other
 checkouts. The shared `plainroot-scripts` checkout is expected beside this
 root; set `PLAINROOT_SCRIPTS_ROOT` to override it.
 
-Calculator, Editor, and Terminal remain independent component repositories.
+Calculator, Editor, File Manager, and Terminal remain independent component repositories.
 RSS is stored directly in this aggregate root because it was tracked as ordinary
 Desktop source and had no independent repository history to pin as a submodule.
 
@@ -31,6 +31,7 @@ just test
 just build-editor
 just --set locale ar run-editor
 just run-calculator
+just --set locale de run-filemanager ~/Documents
 just run-rss
 just run-terminal
 just stage
