@@ -8,7 +8,7 @@ in their own roots.
 Clone this root and its component repositories with:
 
 ```sh
-git clone --recurse-submodules git@github.com:LineageWorks/plainroot-desktop-consumers.git
+git clone --recurse-submodules https://github.com/LineageWorks/plainroot-desktop-consumers.git
 cd plainroot-desktop-consumers
 ```
 
@@ -52,3 +52,8 @@ session runner when a compositor session is needed. Recipes that launch Editor
 also accept the locale selector, for example
 `just --set locale he measure-large-document-first-view "/path/to/document"`.
 Profiles inherit the session locale by default.
+
+## License
+
+The workspace scripts, build files, and accompanying workspace documentation are
+licensed under the [MIT License](LICENSE). Each component retains its own license.
