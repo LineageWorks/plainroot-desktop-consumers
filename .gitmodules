@@ -16,3 +16,7 @@
 	path = plainroot-filemanager
 	url = https://github.com/LineageWorks/plainroot-filemanager.git
 	branch = main
+[submodule "plainroot-rss"]
+	path = plainroot-rss
+	url = https://github.com/LineageWorks/plainroot-rss.git
+	branch = main

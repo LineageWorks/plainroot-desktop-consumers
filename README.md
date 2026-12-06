@@ -19,9 +19,8 @@ RSS. Set `PLAINROOT_API_ROOT` or `PLAINROOT_DESKTOP_ROOT` to use other
 checkouts. The shared `plainroot-scripts` checkout is expected beside this
 root; set `PLAINROOT_SCRIPTS_ROOT` to override it.
 
-Calculator, Editor, File Manager, and Terminal remain independent component repositories.
-RSS is stored directly in this aggregate root because it was tracked as ordinary
-Desktop source and had no independent repository history to pin as a submodule.
+Calculator, Editor, File Manager, [RSS](https://github.com/LineageWorks/plainroot-rss),
+and Terminal are pinned as independent Git submodules.
 
 ## Build and run
 
