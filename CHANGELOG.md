@@ -13,3 +13,5 @@
 - Restore Terminal keyboard input and clipboard paste when returning to its
   window.
 - File Manager opens local GTK bookmarks from Places in all three layouts.
+- Editor wraps the Markdown preview title at larger text sizes and keeps Close
+  reachable through live resize in all five shipped locales.
