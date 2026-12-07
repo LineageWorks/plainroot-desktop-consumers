@@ -12,3 +12,4 @@
   Terminal can start from a relocated Consumers prefix.
 - Restore Terminal keyboard input and clipboard paste when returning to its
   window.
+- File Manager opens local GTK bookmarks from Places in all three layouts.
