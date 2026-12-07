@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+- Establish the first versioned aggregate for Calculator, Editor, File Manager,
+  RSS, and Terminal.
+- Include the Calculator Standard workspace, File Manager browser, and RSS reader
+  redesigns in the component pins.
+- Include the Editor close and stale-source fixes and the Terminal localization
+  updates.
