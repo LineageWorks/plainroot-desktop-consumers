@@ -10,3 +10,5 @@
   updates.
 - Stage the workspace-built Terminal backend under its runtime library name so
   Terminal can start from a relocated Consumers prefix.
+- Restore Terminal keyboard input and clipboard paste when returning to its
+  window.
