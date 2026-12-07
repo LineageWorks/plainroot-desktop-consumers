@@ -17,3 +17,4 @@
   reachable through live resize in all five shipped locales.
 - Calculator fits enlarged keypad labels in its narrow layout.
 - Calculator supports keyboard zoom and scrolling to wrapped graph coordinates.
+- Calculator wraps graph input hints and exposes the full localized description.
