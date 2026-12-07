@@ -45,6 +45,11 @@ recipes. `PLAINROOT_CONSUMERS_BUILD_ROOT`, `PLAINROOT_API_BUILD_ROOT`,
 `PLAINROOT_BUILD_JOBS`, `PLAINROOT_PREFIX`, and `PLAINROOT_STAGE_ROOT` can
 override those defaults.
 
+When Terminal uses a shared `libghostty-vt` from `build/terminal-deps` or
+`PLAINROOT_TERMINAL_BACKEND_PREFIX`, `just stage` includes the library under
+its runtime name. It also copies the backend license when present in the
+development prefix. System-installed backends remain package dependencies.
+
 Plainroot Editor's profiling tools and large-document workflows are owned by
 this consumer workspace. They use the Desktop root's isolated Hyprland
 session runner when a compositor session is needed. Recipes that launch Editor

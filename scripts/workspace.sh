@@ -5,6 +5,7 @@ ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 source "$ROOT_DIR/scripts/workspace-paths.sh"
 BUILD_ROOT="$(workspace_build_root "$ROOT_DIR")"
 STAGE_ROOT="${PLAINROOT_STAGE_ROOT:-$ROOT_DIR/.stage}"
+TERMINAL_BACKEND_PREFIX="$(realpath -m -- "${PLAINROOT_TERMINAL_BACKEND_PREFIX:-$BUILD_ROOT/terminal-deps}")"
 PREFIX="${PLAINROOT_PREFIX:-/usr}"
 BUILD_TYPE="${PLAINROOT_BUILD_TYPE:-debugoptimized}"
 BUILD_TESTS="${PLAINROOT_BUILD_TESTS:-false}"
@@ -97,10 +98,9 @@ configure_and_build() {
     }
   done
   if [[ "$project" == plainroot-terminal ]]; then
-    local backend_prefix=${PLAINROOT_TERMINAL_BACKEND_PREFIX:-$BUILD_ROOT/terminal-deps}
-    if [[ -f "$backend_prefix/lib/pkgconfig/libghostty-vt.pc" ||
-          -f "$backend_prefix/lib/pkgconfig/libghostty-vt-static.pc" ]]; then
-      meson_args+=("--pkg-config-path=$LOCAL_PKGCONFIG_PATH:$backend_prefix/lib/pkgconfig")
+    if [[ -f "$TERMINAL_BACKEND_PREFIX/lib/pkgconfig/libghostty-vt.pc" ||
+          -f "$TERMINAL_BACKEND_PREFIX/lib/pkgconfig/libghostty-vt-static.pc" ]]; then
+      meson_args+=("--pkg-config-path=$LOCAL_PKGCONFIG_PATH:$TERMINAL_BACKEND_PREFIX/lib/pkgconfig")
     fi
   fi
   if has_build_tests_option "$project_dir"; then meson_args+=("-Dbuild_tests=$BUILD_TESTS"); fi
@@ -174,6 +174,51 @@ test_all() {
   return "$status"
 }
 
+stage_terminal_backend() {
+  [[ -x "$STAGE_ROOT$PREFIX/bin/plainroot-terminal" ]] || return 0
+  local backend_info backend backend_prefix soname license
+  backend_info="$(python3 - "$BUILD_ROOT/plainroot-terminal/meson-info" <<'PY'
+import json
+import os
+from pathlib import Path
+import sys
+
+metadata = Path(sys.argv[1])
+options = json.loads((metadata / 'intro-buildoptions.json').read_text())
+dependencies = json.loads((metadata / 'intro-dependencies.json').read_text())
+search_paths = next(option['value'] for option in options if option['name'] == 'pkg_config_path')
+pkg_config_dirs = [Path(directory).resolve() for entry in search_paths
+                   for directory in entry.split(os.pathsep) if directory]
+for dependency in dependencies:
+    if dependency['name'] != 'libghostty-vt':
+        continue
+    for argument in dependency['link_args']:
+        path = Path(argument)
+        if not (path.is_absolute() and path.name.startswith('libghostty-vt.so')):
+            continue
+        path = path.resolve()
+        for pkg_config in pkg_config_dirs:
+            if pkg_config.name == 'pkgconfig' and path.is_relative_to(pkg_config.parent):
+                print(f'{path}\t{pkg_config.parent.parent}')
+                sys.exit(0)
+PY
+)"
+  [[ -n "$backend_info" ]] || return 0
+  IFS=$'\t' read -r backend backend_prefix <<<"$backend_info"
+
+  soname="$(readelf -d "$backend" | sed -n 's/.*(SONAME).*\[\([^]]*\)\].*/\1/p')"
+  if [[ ! "$soname" =~ ^libghostty-vt\.so(\.[0-9]+)*$ ]]; then
+    printf 'error: invalid runtime SONAME for %s: %s\n' "$backend" "$soname" >&2
+    return 1
+  fi
+  printf '\n==> Stage workspace Terminal backend %s\n' "$soname"
+  install -Dm755 -- "$backend" "$STAGE_ROOT$PREFIX/lib/$soname"
+  license="$backend_prefix/share/licenses/libghostty-vt/LICENSE"
+  if [[ -f "$license" ]]; then
+    install -Dm644 -- "$license" "$STAGE_ROOT$PREFIX/share/licenses/libghostty-vt/LICENSE"
+  fi
+}
+
 stage_all() {
   prepare_build
   mkdir -p -- "$STAGE_ROOT"
@@ -187,6 +232,7 @@ stage_all() {
   for project in "${PROJECTS[@]}"; do
     meson install -C "$BUILD_ROOT/$project" --no-rebuild --destdir "$STAGE_ROOT"
   done
+  stage_terminal_backend
   local art_root art_build_root art_stage_script
   art_root="${PLAINROOT_ART_ROOT:-$ROOT_DIR/../plainroot-art}"
   [[ "$art_root" == /* ]] || art_root="$ROOT_DIR/$art_root"

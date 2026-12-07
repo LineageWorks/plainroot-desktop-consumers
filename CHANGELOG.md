@@ -8,3 +8,5 @@
   redesigns in the component pins.
 - Include the Editor close and stale-source fixes and the Terminal localization
   updates.
+- Stage the workspace-built Terminal backend under its runtime library name so
+  Terminal can start from a relocated Consumers prefix.
