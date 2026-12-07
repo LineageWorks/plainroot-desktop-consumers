@@ -15,6 +15,8 @@
 - File Manager opens local GTK bookmarks from Places in all three layouts.
 - Editor wraps the Markdown preview title at larger text sizes and keeps Close
   reachable through live resize in all five shipped locales.
+- Editor updates its line and column as the caret moves and restores the
+  pre-edit selection when undoing a text change.
 - Calculator fits enlarged keypad labels in its narrow layout.
 - Calculator supports keyboard zoom and scrolling to wrapped graph coordinates.
 - Calculator wraps graph input hints and exposes the full localized description.
