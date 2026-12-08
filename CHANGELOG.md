@@ -22,3 +22,5 @@
 - Calculator fits enlarged keypad labels in its narrow layout.
 - Calculator supports keyboard zoom and scrolling to wrapped graph coordinates.
 - Calculator wraps graph input hints and exposes the full localized description.
+- Calculator reflows the Graph controls at intermediate widths with enlarged
+  translations.
