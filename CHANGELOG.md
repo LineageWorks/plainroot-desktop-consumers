@@ -24,3 +24,5 @@
 - Calculator wraps graph input hints and exposes the full localized description.
 - Calculator reflows the Graph controls at intermediate widths with enlarged
   translations.
+- Calculator scales Graph axis labels, keeps tick labels apart, and uses the
+  theme focus outline width.
