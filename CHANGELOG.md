@@ -15,6 +15,8 @@
 - Screen readers can inspect Terminal's visible text, including scrollback
   reached with Shift+Page Up or Shift+Page Down.
 - File Manager opens local GTK bookmarks from Places in all three layouts.
+- File Manager uses the default configuration directory for Places when
+  `XDG_CONFIG_HOME` is relative.
 - Editor wraps the Markdown preview title at larger text sizes and keeps Close
   reachable through live resize in all five shipped locales.
 - Editor updates its line and column as the caret moves and restores the
