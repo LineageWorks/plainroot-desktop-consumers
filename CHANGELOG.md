@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- Editor keeps punctuation in reading order in mixed-language Markdown previews.
+
 - Establish the first versioned aggregate for Calculator, Editor, File Manager,
   RSS, and Terminal.
 - Include the Calculator Standard workspace, File Manager browser, and RSS reader
