@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- Create ordinary files from XDG Templates in File Manager.
+
 - Editor keeps punctuation in reading order in mixed-language Markdown previews.
 
 - Establish the first versioned aggregate for Calculator, Editor, File Manager,
