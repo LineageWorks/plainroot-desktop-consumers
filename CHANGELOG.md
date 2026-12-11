@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Forward function keys and Insert to the Terminal PTY.
+
 - Pin Terminal geometry for screen-reader review of keyboard scrollback.
 
 - Create ordinary files from XDG Templates in File Manager.
