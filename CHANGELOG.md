@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expose Calculator’s function plot as a chart for screen readers.
+
 - Forward function keys and Insert to the Terminal PTY.
 
 - Pin Terminal geometry for screen-reader review of keyboard scrollback.
