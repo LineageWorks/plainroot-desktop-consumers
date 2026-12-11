@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- Pin Terminal geometry for screen-reader review of keyboard scrollback.
+
 - Create ordinary files from XDG Templates in File Manager.
 
 - Editor keeps punctuation in reading order in mixed-language Markdown previews.
