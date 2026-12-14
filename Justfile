@@ -1,12 +1,12 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-locale := ""
-app_locale := if locale == "" { "en" } else { locale }
-profile_locale := if locale == "" { "system" } else { locale }
+locale := env_var_or_default("PLAINROOT_LOCALE", "system")
+app_locale := locale
+profile_locale := locale
 shared_scripts := env_var_or_default("PLAINROOT_SCRIPTS_ROOT", "../plainroot-scripts")
 
 editor_build_root := env_var_or_default("PLAINROOT_CONSUMERS_BUILD_ROOT", env_var_or_default("PLAINROOT_BUILD_ROOT", "build"))
-profile_catalogs := if locale == "" { "" } else { absolute_path(editor_build_root / "plainroot-editor/po") }
+profile_catalogs := if locale == "system" { "" } else { absolute_path(editor_build_root / "plainroot-editor/po") }
 localized_profile := quote(shared_scripts / "bin/run-localized") + " " + quote(profile_locale) + " " + quote(profile_catalogs)
 
 [group("help")]
